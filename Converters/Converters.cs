@@ -33,22 +33,34 @@ namespace UP02.Converters
             => throw new NotImplementedException();
     }
 
-    /// <summary>Путь к фото из БД -> картинка; если файла нет или путь пуст -> заглушка picture.png.</summary>
+    /// <summary>Путь к фото из БД -> картинка; файла нет или путь пуст -> заглушка picture.png.
+    /// OnLoad нужен, чтобы файл не блокировался (иначе его нельзя удалить при замене).</summary>
     public class ImageOrPlaceholderConverter : IValueConverter
     {
-        public object Convert(object value, Type t, object parameter, CultureInfo c)
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             string path = value as string;
             if (!string.IsNullOrEmpty(path))
             {
                 string full = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
-                if (File.Exists(full))
-                    return new BitmapImage(new Uri(full));
+                if (File.Exists(full)) return LoadBitmap(full);
             }
-            return new BitmapImage(new Uri("pack://application:,,,/Resources/picture.png"));
+            return LoadBitmap("pack://application:,,,/Resources/picture.png");
         }
 
-        public object ConvertBack(object value, Type t, object parameter, CultureInfo c)
+        /// <summary>Загружает картинку целиком в память и освобождает файл.</summary>
+        private static BitmapImage LoadBitmap(string path)
+        {
+            var bmp = new BitmapImage();
+            bmp.BeginInit();
+            bmp.CacheOption = BitmapCacheOption.OnLoad; // читаем в память — файл свободен
+            bmp.UriSource = new Uri(path, UriKind.RelativeOrAbsolute);
+            bmp.EndInit();
+            bmp.Freeze(); // замораживаем — больше никаких блокировок
+            return bmp;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
             => throw new NotImplementedException();
     }
 

@@ -15,9 +15,7 @@ using System.Windows.Shapes;
 
 namespace UP02.Pages
 {
-    /// <summary>
-    /// Список товаров: поиск, сортировка и фильтр применяются одновременно и в реальном времени.
-    /// </summary>
+    /// <summary>Список товаров: поиск, сортировка и фильтр применяются одновременно и в реальном времени.</summary>
     public partial class ProductsPage : Page
     {
         private List<Products> _all;
@@ -34,9 +32,7 @@ namespace UP02.Pages
             ApplyView();
         }
 
-        /// <summary>
-        /// Фильтр + поиск + сортировка все вместе (п.3.10).
-        /// </summary>
+        /// <summary>Фильтр + поиск + сортировка все вместе (п.3.10).</summary>
         private void ApplyView()
         {
             IEnumerable<Products> view = _all;
@@ -44,15 +40,9 @@ namespace UP02.Pages
             // Фильтр по диапазону скидки (п.3.9), "Все диапазоны" сбрасывает фильтр
             switch (FilterCombo.SelectedIndex)
             {
-                case 1: 
-                    view = view.Where(p => p.Discount < 12); 
-                    break;
-                case 2: 
-                    view = view.Where(p => p.Discount >= 12 && p.Discount < 19); 
-                    break;
-                case 3: 
-                    view = view.Where(p => p.Discount >= 19); 
-                    break;
+                case 1: view = view.Where(p => p.Discount < 12); break;
+                case 2: view = view.Where(p => p.Discount >= 12 && p.Discount < 19); break;
+                case 3: view = view.Where(p => p.Discount >= 19); break;
             }
 
             // Поиск по всем текстовым полям сразу (п.3.7)
@@ -78,23 +68,9 @@ namespace UP02.Pages
             ProductsList.ItemsSource = view.ToList();
         }
 
-        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e) 
-        { 
-            ApplyView(); 
-        }
-        private void SortCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) 
-        { 
-            if (IsLoaded) { 
-                ApplyView(); 
-            } 
-        }
-        private void FilterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (IsLoaded)
-            {
-                ApplyView();
-            }
-        }
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e) => ApplyView();
+        private void SortCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) { if (IsLoaded) ApplyView(); }
+        private void FilterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) { if (IsLoaded) ApplyView(); }
 
         private void DirectionButton_Click(object sender, RoutedEventArgs e)
         {
@@ -103,34 +79,22 @@ namespace UP02.Pages
             ApplyView();
         }
 
-        /// <summary>
-        /// Клик по строке — редактирование, доступно только администратору (п.3.13).
-        /// </summary>
+        /// <summary>Клик по строке — редактирование, доступно только администратору (п.3.13).</summary>
         private void ProductsList_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (!Core.IsAdmin) return;
             if (ProductsList.SelectedItem is Products p)
-            {
                 ((MainWindow)Application.Current.MainWindow).ShowProductEdit(p.ID);
-            }
         }
 
         private void AddProductButton_Click(object sender, RoutedEventArgs e)
-        {
-            ((MainWindow)Application.Current.MainWindow).ShowProductEdit(null);
-        }
+            => ((MainWindow)Application.Current.MainWindow).ShowProductEdit(null);
 
         private void OrdersButton_Click(object sender, RoutedEventArgs e)
-        {
-            ((MainWindow)Application.Current.MainWindow).ShowOrders();
-        }
+            => ((MainWindow)Application.Current.MainWindow).ShowOrders();
 
-        /// <summary>
-        /// Возврат к предыдущему действию (п.3.11).
-        /// </summary>
+        /// <summary>Возврат к предыдущему действию (п.3.11).</summary>
         private void BackButton_Click(object sender, RoutedEventArgs e)
-        {
-            ((MainWindow)Application.Current.MainWindow).ShowLogin();
-        }
+            => ((MainWindow)Application.Current.MainWindow).ShowLogin();
     }
 }

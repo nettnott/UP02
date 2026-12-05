@@ -19,4 +19,5 @@ namespace UP02
         public static bool CanSearch => IsAdmin || IsManager;
         public static bool CanOrders => IsAdmin || IsManager;
     }
+
 }
