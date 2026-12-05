@@ -94,7 +94,8 @@
                     <Run Text="{Binding Categories.Name}"/><Run Text=" | "/><Run Text="{Binding Name}"/>
                     </TextBlock>
                     <TextBlock TextWrapping="Wrap" Width="700">
-                    <Run Text="Описание товара: "/><Run Text="{Binding Description}"/>
+                    <Run Text="Описание товара: "/>
+                    <Run Text="{Binding Description}"/>
                     </TextBlock>
                     <TextBlock><Run Text="Производитель: "/><Run Text="{Binding Manufacturers.Name}"/></TextBlock>
                     <TextBlock><Run Text="Поставщик: "/><Run Text="{Binding Providers.Name}"/></TextBlock>
