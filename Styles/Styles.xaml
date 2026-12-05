@@ -141,25 +141,42 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Шаблон строки заказа (макет, п.4.3) -->
+    <!-- Шаблон строки заказа (п.4.3): по макету — инфо | дата доставки в рамке -->
     <DataTemplate x:Key="OrderItemTemplate">
-        <Grid Margin="4" Width="1040">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="50"/>
-                <ColumnDefinition Width="150"/>
-                <ColumnDefinition Width="200"/>
-                <ColumnDefinition Width="130"/>
-                <ColumnDefinition Width="220"/>
-                <ColumnDefinition Width="120"/>
-                <ColumnDefinition Width="120"/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="{Binding ID}" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="1" Text="{Binding ., Converter={StaticResource OrderArticles}}" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="2" Text="{Binding Users.FIO}" TextWrapping="Wrap" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="3" Text="{Binding OrderStatuses.Name}" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="4" Text="{Binding PickUpPoints.Address}" TextWrapping="Wrap" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="5" Text="{Binding DateOfOrder, StringFormat=dd.MM.yyyy}" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="6" Text="{Binding DateOfDelivery, StringFormat=dd.MM.yyyy}" VerticalAlignment="Center"/>
-        </Grid>
+        <Border BorderBrush="Black" BorderThickness="1" Padding="8" Margin="4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <!-- Информация -->
+                    <ColumnDefinition Width="Auto"/>
+                    <!-- Дата доставки -->
+                </Grid.ColumnDefinitions>
+
+                <!-- Левый блок: строки как в макете -->
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock FontWeight="Bold">
+                    <Run Text="Артикул заказа: "/><Run Text="{Binding ., Converter={StaticResource OrderArticles}}"/>
+                    </TextBlock>
+                    <TextBlock>
+                    <Run Text="Статус заказа: "/><Run Text="{Binding OrderStatuses.Name}"/>
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap">
+                    <Run Text="Адрес пункта выдачи: "/><Run Text="{Binding PickUpPoints.Address}"/>
+                    </TextBlock>
+                    <TextBlock>
+                    <Run Text="Дата заказа: "/><Run Text="{Binding DateOfOrder, StringFormat=dd.MM.yyyy}"/>
+                    </TextBlock>
+                </StackPanel>
+
+                <!-- Правый блок: дата доставки в рамке -->
+                <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1"
+                    Width="120" Height="70" Margin="10,0,0,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Дата доставки" HorizontalAlignment="Center" FontSize="12"/>
+                        <TextBlock Text="{Binding DateOfDelivery, StringFormat=dd.MM.yyyy}" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
     </DataTemplate>
 </ResourceDictionary>
