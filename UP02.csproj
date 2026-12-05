@@ -84,6 +84,7 @@
     <Compile Include="Manufacturers.cs">
       <DependentUpon>BicyclesShopDBModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\ProductsPartial.cs" />
     <Compile Include="Orders.cs">
       <DependentUpon>BicyclesShopDBModel.tt</DependentUpon>
     </Compile>
@@ -220,16 +221,36 @@
       <DependentUpon>BicyclesShopDBModel.edmx</DependentUpon>
       <LastGenOutput>BicyclesShopDBModel.cs</LastGenOutput>
     </Content>
-    <Resource Include="Images\1.JPG" />
-    <Resource Include="Images\10.JPG" />
-    <Resource Include="Images\2.JPG" />
-    <Resource Include="Images\3.JPG" />
-    <Resource Include="Images\4.JPG" />
-    <Resource Include="Images\5.JPG" />
-    <Resource Include="Images\6.JPG" />
-    <Resource Include="Images\7.JPG" />
-    <Resource Include="Images\8.JPG" />
-    <Resource Include="Images\9.JPG" />
+    <Content Include="Images\1.JPG">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\10.JPG">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\2.JPG">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\3.JPG">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\4.JPG">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\5.JPG">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\6.JPG">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\7.JPG">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\8.JPG">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\9.JPG">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
