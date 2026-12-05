@@ -6,9 +6,33 @@
       xmlns:local="clr-namespace:UP02.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="OrderEditPage">
+      Background="{StaticResource MainBackgroundBrush}">
+    <StackPanel MaxWidth="560" Margin="20" VerticalAlignment="Top">
+        <TextBlock x:Name="TitleText" Text="Новый заказ" Style="{StaticResource PageTitle}" Margin="0,0,0,12"/>
+        <TextBlock x:Name="IdText" Margin="0,0,0,8" FontWeight="Bold" Visibility="Collapsed"/>
 
-    <Grid>
-        
-    </Grid>
+        <TextBlock Text="Артикул (товар)" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+        <ComboBox x:Name="ProductCombo" Style="{StaticResource InputCombo}" DisplayMemberPath="ItemNumber" SelectedValuePath="ID" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Количество" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+        <TextBox x:Name="QuantityBox" Style="{StaticResource InputField}" Text="1" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Статус заказа" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+        <ComboBox x:Name="StatusCombo" Style="{StaticResource InputCombo}" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Адрес пункта выдачи" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+        <ComboBox x:Name="PickupCombo" Style="{StaticResource InputCombo}" DisplayMemberPath="Address" SelectedValuePath="ID" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Дата заказа" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+        <DatePicker x:Name="OrderDatePicker" FontFamily="Arial" FontSize="14" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Дата выдачи" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+        <DatePicker x:Name="IssueDatePicker" FontFamily="Arial" FontSize="14" Margin="0,0,0,16"/>
+
+        <StackPanel Orientation="Horizontal">
+            <Button Content="Сохранить" Style="{StaticResource AccentButton}" Click="SaveButton_Click"/>
+            <Button Content="Отмена" Style="{StaticResource SecondaryButton}" Click="CancelButton_Click" Margin="10,0,0,0"/>
+            <Button x:Name="DeleteButton" Content="Удалить" Style="{StaticResource AccentButton}" Background="Red" Click="DeleteButton_Click" Margin="10,0,0,0"/>
+        </StackPanel>
+    </StackPanel>
 </Page>
