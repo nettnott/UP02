@@ -46,25 +46,30 @@ namespace UP02.converters
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             string path = value as string;
-            System.Diagnostics.Debug.WriteLine($"[ImageConverter] path='{path}'");
 
-            if (!string.IsNullOrEmpty(path))
+            if (!string.IsNullOrWhiteSpace(path))
             {
-                string full = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
-                System.Diagnostics.Debug.WriteLine($"[ImageConverter] full='{full}', exists={File.Exists(full)}");
-                if (File.Exists(full)) return LoadBitmap(full);
+                string fileName = Path.GetFileName(path.Trim());
+                string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+
+                // 1. Проверяем папку рядом с .exe (bin\Debug\images\)
+                string binPath = Path.Combine(baseDir, "images", fileName);
+                if (File.Exists(binPath))
+                    return LoadBitmap(binPath);
+
+                // 2. Запасной вариант: проверяем папку исходников проекта (..\..\images\)
+                string projectPath = Path.GetFullPath(Path.Combine(baseDir, @"..\..\images", fileName));
+                if (File.Exists(projectPath))
+                    return LoadBitmap(projectPath);
             }
+
             return LoadBitmap("pack://application:,,,/images/picture.png");
         }
 
-        /// <summary>
-        /// Загружает картинку целиком в память и освобождает файл.
-        /// </summary>
         private static BitmapImage LoadBitmap(string path)
         {
             var bmp = new BitmapImage();
 
-            // Для pack:// URI (ресурсы проекта)
             if (path.StartsWith("pack://"))
             {
                 bmp.BeginInit();
@@ -72,7 +77,6 @@ namespace UP02.converters
                 bmp.UriSource = new Uri(path);
                 bmp.EndInit();
             }
-            // Для обычных файлов — через StreamSource, чтобы гарантированно прочитать в память
             else
             {
                 using (var stream = File.OpenRead(path))
@@ -102,11 +106,14 @@ namespace UP02.converters
         {
             if (value is Orders order)
             {
-                var articles = (from op in Core.Context.OrderProducts
-                                join p in Core.Context.Products on op.ProductID equals p.ID
-                                where op.OrderID == order.ID
-                                select p.ItemNumber).ToList();
-                return string.Join(", ", articles);
+                var items = (from op in Core.Context.OrderProducts
+                             join p in Core.Context.Products on op.ProductID equals p.ID
+                             where op.OrderID == order.ID
+                             select new { p.ItemNumber, op.Quantity })
+                            .ToList()
+                            .Select(x => $"{x.ItemNumber}, {x.Quantity}");
+
+                return string.Join(", ", items);
             }
             return string.Empty;
         }
@@ -114,4 +121,5 @@ namespace UP02.converters
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
             => throw new NotImplementedException();
     }
+
 }
