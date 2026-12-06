@@ -18,7 +18,7 @@ namespace UP02
         {
             Core.CurrentUser = null;
             HeaderPanel.Visibility = Visibility.Collapsed;
-            Title = "Велосипедs — Вход";
+            Title = "ВелосипедДрайв — Вход";
             MainFrame.Navigate(new LoginPage());
         }
 
@@ -26,7 +26,7 @@ namespace UP02
         public void ShowProducts()
         {
             UpdateHeader();
-            Title = "Велосипедs — Список товаров";
+            Title = "ВелосипедДрайв — Список товаров";
             MainFrame.Navigate(new ProductsPage());
         }
 
@@ -34,7 +34,7 @@ namespace UP02
         public void ShowProductEdit(int? id)
         {
             UpdateHeader();
-            Title = id == null ? "Велосипедs — Добавление товара" : "ВелосипедДрайв — Редактирование товара";
+            Title = id == null ? "ВелосипедДрайв — Добавление товара" : "ВелосипедДрайв — Редактирование товара";
             MainFrame.Navigate(new ProductEditPage(id));
         }
 
@@ -42,7 +42,7 @@ namespace UP02
         public void ShowOrders()
         {
             UpdateHeader();
-            Title = "Велосипедs — Список заказов";
+            Title = "ВелосипедДрайв — Список заказов";
             MainFrame.Navigate(new OrdersPage());
         }
 
@@ -50,7 +50,7 @@ namespace UP02
         public void ShowOrderEdit(int? id)
         {
             UpdateHeader();
-            Title = id == null ? "Велосипедs — Добавление заказа" : "Велосипедs — Редактирование заказа";
+            Title = id == null ? "ВелосипедДрайв — Добавление заказа" : "ВелосипедДрайв — Редактирование заказа";
             MainFrame.Navigate(new OrderEditPage(id));
         }
 

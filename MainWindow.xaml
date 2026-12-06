@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:UP02"
         Icon="/Resources/icon.ico"
         mc:Ignorable="d"
-        Title="Велосипедs — Вход" Height="760" Width="1120"
+        Title="ВелосипедДрайв — Вход" Height="760" Width="1120"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource MainBackgroundBrush}">
     <DockPanel>
