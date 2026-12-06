@@ -90,10 +90,10 @@
 
                 <!-- Средний блок: строки как в макете -->
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock FontWeight="Bold">
+                    <TextBlock FontWeight="Bold" TextWrapping="Wrap">
                     <Run Text="{Binding Categories.Name}"/><Run Text=" | "/><Run Text="{Binding Name}"/>
                     </TextBlock>
-                    <TextBlock TextWrapping="Wrap" Width="700">
+                    <TextBlock TextWrapping="Wrap"  Width="700" HorizontalAlignment="Left">
                     <Run Text="Описание товара: "/>
                     <Run Text="{Binding Description}"/>
                     </TextBlock>
