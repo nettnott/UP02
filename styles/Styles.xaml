@@ -2,15 +2,15 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:c="clr-namespace:UP02.converters">
 
-    <!-- Цвета из руководства по стилю (Прил. 3) и ТЗ -->
+    <!-- Цвета из руководства по стилю -->
     <SolidColorBrush x:Key="MainBackgroundBrush" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="#F5DEB3"/>
     <SolidColorBrush x:Key="AccentBrush" Color="#DEB887"/>
 
-    <!-- Подсветка строки: скидка > 17% (Прил. 3) -->
+    <!-- Подсветка строки: скидка > 17% -->
     <SolidColorBrush x:Key="DiscountBrush" Color="#FFDEAD"/>
 
-    <!-- Подсветка строки: нет на складе — голубой цвет (Модуль 2 ТЗ) -->
+    <!-- Подсветка строки: нет на складе — голубой цвет -->
     <SolidColorBrush x:Key="OutOfStockBrush" Color="#ADD8E6"/>
 
     <!-- Конвертеры -->
@@ -19,7 +19,7 @@
     <c:ImageOrPlaceholderConverter x:Key="ImageOrPlaceholder"/>
     <c:OrderArticlesConverter x:Key="OrderArticles"/>
 
-    <!-- Шрифт Arial везде (п.2.3) -->
+    <!-- Шрифт Arial везде  -->
     <Style TargetType="TextBlock">
         <Setter Property="FontFamily" Value="Arial"/>
         <Setter Property="FontSize" Value="14"/>
@@ -128,12 +128,12 @@
         </DataTemplate.Triggers>
     </DataTemplate>
 
-    <!-- Подсветка строк (п.2.8): серый = нет на складе, #483D8B = скидка > 15% -->
+    <!-- Подсветка строк -->
     <Style TargetType="ListBoxItem" x:Key="ProductItemStyle">
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="FontFamily" Value="Arial"/>
         <Style.Triggers>
-            <DataTrigger Binding="{Binding Discount, Converter={StaticResource GreaterThan}, ConverterParameter=15}" Value="True">
+            <DataTrigger Binding="{Binding Discount, Converter={StaticResource GreaterThan}, ConverterParameter=17}" Value="True">
                 <Setter Property="Background" Value="{StaticResource DiscountBrush}"/>
                 <Setter Property="Foreground" Value="White"/>
             </DataTrigger>
@@ -144,7 +144,7 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Шаблон строки заказа (п.4.3): по макету — инфо | дата доставки в рамке -->
+    <!-- Шаблон строки заказа -->
     <DataTemplate x:Key="OrderItemTemplate">
         <Border BorderBrush="Black" BorderThickness="1" Padding="8" Margin="4">
             <Grid>
