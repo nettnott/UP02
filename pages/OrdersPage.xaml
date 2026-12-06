@@ -19,7 +19,7 @@
         <!-- Заказ в БД может содержать несколько товаров (ProductsOrders) -->
         <ListBox x:Name="OrdersList" ItemTemplate="{StaticResource OrderItemTemplate}"
                  HorizontalContentAlignment="Stretch"
-                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                  MouseLeftButtonUp="OrdersList_MouseLeftButtonUp"/>
     </DockPanel>
 </Page>

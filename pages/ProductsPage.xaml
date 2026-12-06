@@ -33,7 +33,7 @@
         <ListBox x:Name="ProductsList" ItemTemplate="{StaticResource ProductItemTemplate}"
                  ItemContainerStyle="{StaticResource ProductItemStyle}"
                  HorizontalContentAlignment="Stretch"
-                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                  MouseLeftButtonUp="ProductsList_MouseLeftButtonUp"/>
     </DockPanel>
 </Page>

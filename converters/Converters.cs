@@ -54,7 +54,7 @@ namespace UP02.converters
                 System.Diagnostics.Debug.WriteLine($"[ImageConverter] full='{full}', exists={File.Exists(full)}");
                 if (File.Exists(full)) return LoadBitmap(full);
             }
-            return LoadBitmap("pack://application:,,,/Resources/picture.png");
+            return LoadBitmap("pack://application:,,,/images/picture.png");
         }
 
         /// <summary>
