@@ -28,7 +28,7 @@
                 <ComboBoxItem Content="Цена"/>
                 <ComboBoxItem Content="Скидка"/>
             </ComboBox>
-            <Button x:Name="DirectionButton" Content="По возрастанию" Style="{StaticResource SecondaryButton}" Width="60" Margin="6,0,0,0" Click="DirectionButton_Click" ToolTip="Направление сортировки"/>
+            <Button x:Name="DirectionButton" Content="По возрастанию" Style="{StaticResource SecondaryButton}" Width="150" Margin="6,0,0,0" Click="DirectionButton_Click" ToolTip="Направление сортировки"/>
         </StackPanel>
 
         <!-- Список из БД, подсветка строк задана стилями -->
