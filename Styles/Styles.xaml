@@ -126,7 +126,7 @@
         </DataTemplate.Triggers>
     </DataTemplate>
     
-    <!-- Подсветка строк (п.2.8): серый = нет на складе, #483D8B = скидка > 15% -->
+    <!-- Подсветка строк: серый = нет на складе, #483D8B = скидка > 15% -->
     <Style TargetType="ListBoxItem" x:Key="ProductItemStyle">
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="FontFamily" Value="Arial"/>
