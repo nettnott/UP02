@@ -93,17 +93,25 @@ namespace UP02.converters
     }
 
     /// <summary>
-    /// Собирает артикулы товаров заказа в одну строку (через ProductsOrders).
+    /// Собирает артикулы товаров заказа в одну строку.
+    /// Использует явный join по полям, чтобы не зависеть от навигационных свойств EF.
     /// </summary>
     public class OrderArticlesConverter : IValueConverter
     {
-        public object Convert(object value, Type t, object parameter, CultureInfo c)
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            var order = (Orders)value;
-            return string.Join(", ", order.OrderProducts.Select(po => po.Products.ItemNumber));
+            if (value is Orders order)
+            {
+                var articles = (from op in Core.Context.OrderProducts
+                                join p in Core.Context.Products on op.ProductID equals p.ID
+                                where op.OrderID == order.ID
+                                select p.ItemNumber).ToList();
+                return string.Join(", ", articles);
+            }
+            return string.Empty;
         }
 
-        public object ConvertBack(object value, Type t, object parameter, CultureInfo c)
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
             => throw new NotImplementedException();
     }
 }
