@@ -108,7 +108,6 @@
       <DependentUpon>ToysShopDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="services\ImageService.cs" />
-    <Compile Include="styles\Styles.cs" />
     <Compile Include="sysdiagrams.cs">
       <DependentUpon>ToysShopDBModel.tt</DependentUpon>
     </Compile>
@@ -164,6 +163,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="pages\ProductsPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="styles\Styles.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

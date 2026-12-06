@@ -4,6 +4,11 @@
              xmlns:local="clr-namespace:UP02"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Все стили вынесены в отдельный словарь -->
+                <ResourceDictionary Source="styles/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>
