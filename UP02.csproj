@@ -86,6 +86,7 @@
     <Compile Include="Manufacturers.cs">
       <DependentUpon>HardwareShopDBModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="OrderPosition.cs" />
     <Compile Include="OrderProducts.cs">
       <DependentUpon>HardwareShopDBModel.tt</DependentUpon>
     </Compile>
