@@ -9,7 +9,9 @@ using UP02;
 
 namespace UP02.Converters
 {
-    /// <summary>true, если число больше параметра (нужно для подсветки скидок).</summary>
+    /// <summary>
+    /// true, если число больше параметра (нужно для подсветки скидок).
+    /// </summary>
     public class GreaterThanConverter : IValueConverter
     {
         public object Convert(object value, Type t, object parameter, CultureInfo c)
@@ -19,7 +21,9 @@ namespace UP02.Converters
             => throw new NotImplementedException();
     }
 
-    /// <summary>Итоговая цена с учётом скидки: цена * (100 - скидка) / 100.</summary>
+    /// <summary>
+    /// Итоговая цена с учётом скидки: цена * (100 - скидка) / 100.
+    /// </summary>
     public class DiscountedPriceConverter : IValueConverter
     {
         public object Convert(object value, Type t, object parameter, CultureInfo c)
@@ -33,30 +37,39 @@ namespace UP02.Converters
             => throw new NotImplementedException();
     }
 
-    /// <summary>Путь к фото из БД -> картинка; файла нет или путь пуст -> заглушка picture.png.
-    /// OnLoad нужен, чтобы файл не блокировался (иначе его нельзя удалить при замене).</summary>
+    /// <summary>
+    /// Путь к фото из БД -> картинка; файла нет или путь пуст -> заглушка picture.png.
+    /// OnLoad нужен, чтобы файл не блокировался (иначе его нельзя удалить при замене).
+    /// </summary>
     public class ImageOrPlaceholderConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             string path = value as string;
-            System.Diagnostics.Debug.WriteLine($"[ImageConverter] path='{path}'");
 
-            if (!string.IsNullOrEmpty(path))
+            if (!string.IsNullOrWhiteSpace(path))
             {
-                string full = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
-                System.Diagnostics.Debug.WriteLine($"[ImageConverter] full='{full}', exists={File.Exists(full)}");
-                if (File.Exists(full)) return LoadBitmap(full);
+                string fileName = Path.GetFileName(path.Trim());
+                string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+
+                // 1. Проверяем папку рядом с .exe (bin\Debug\images\)
+                string binPath = Path.Combine(baseDir, "Images", fileName);
+                if (File.Exists(binPath))
+                    return LoadBitmap(binPath);
+
+                // 2. Запасной вариант: проверяем папку исходников проекта (..\..\images\)
+                string projectPath = Path.GetFullPath(Path.Combine(baseDir, @"..\..\Images", fileName));
+                if (File.Exists(projectPath))
+                    return LoadBitmap(projectPath);
             }
+
             return LoadBitmap("pack://application:,,,/Resources/picture.png");
         }
 
-        /// <summary>Загружает картинку целиком в память и освобождает файл.</summary>
         private static BitmapImage LoadBitmap(string path)
         {
             var bmp = new BitmapImage();
 
-            // Для pack:// URI (ресурсы проекта)
             if (path.StartsWith("pack://"))
             {
                 bmp.BeginInit();
@@ -64,7 +77,6 @@ namespace UP02.Converters
                 bmp.UriSource = new Uri(path);
                 bmp.EndInit();
             }
-            // Для обычных файлов — через StreamSource, чтобы гарантированно прочитать в память
             else
             {
                 using (var stream = File.OpenRead(path))
@@ -84,16 +96,30 @@ namespace UP02.Converters
             => throw new NotImplementedException();
     }
 
-    /// <summary>Собирает артикулы товаров заказа в одну строку (через ProductsOrders).</summary>
+    /// <summary>
+    /// Собирает артикулы товаров заказа в одну строку.
+    /// Использует явный join по полям, чтобы не зависеть от навигационных свойств EF.
+    /// </summary>
     public class OrderArticlesConverter : IValueConverter
     {
-        public object Convert(object value, Type t, object parameter, CultureInfo c)
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            var order = (Orders)value;
-            return string.Join(", ", order.ProductsOrders.Select(po => po.Products.ItemNumber));
+            if (value is Orders order)
+            {
+                var items = (from op in Core.Context.ProductsOrders
+                             join p in Core.Context.Products on op.ProductID equals p.ID
+                             where op.OrderID == order.ID
+                             select new { p.ItemNumber, op.Quantity })
+                            .ToList()
+                            .Select(x => $"{x.ItemNumber}, {x.Quantity}");
+
+                return string.Join(", ", items);
+            }
+            return string.Empty;
         }
 
-        public object ConvertBack(object value, Type t, object parameter, CultureInfo c)
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
             => throw new NotImplementedException();
     }
+
 }
