@@ -16,13 +16,37 @@ using System.Windows.Shapes;
 namespace UP02.pages
 {
     /// <summary>
-    /// Логика взаимодействия для OrdersPage.xaml
+    /// Список заказов: смотрят менеджер и админ, изменяет только админ.
     /// </summary>
     public partial class OrdersPage : Page
     {
         public OrdersPage()
         {
             InitializeComponent();
+            AddOrderButton.Visibility = Core.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
+            OrdersList.ItemsSource = Core.Context.Orders.ToList();
+        }
+
+        private void OrdersList_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (!Core.IsAdmin)
+            {
+                return;
+            }
+            if (OrdersList.SelectedItem is Orders o)
+            {
+                ((MainWindow)Application.Current.MainWindow).ShowOrderEdit(o.ID);
+            }
+        }
+
+        private void AddOrderButton_Click(object sender, RoutedEventArgs e)
+        {
+            ((MainWindow)Application.Current.MainWindow).ShowOrderEdit(null);
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            ((MainWindow)Application.Current.MainWindow).ShowProducts();
         }
     }
 }

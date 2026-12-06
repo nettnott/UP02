@@ -6,9 +6,35 @@
       xmlns:local="clr-namespace:UP02.pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="ProductsPage">
+      Background="{StaticResource MainBackgroundBrush}"
+      Title="Список товаров">
 
-    <Grid>
-        
-    </Grid>
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Список товаров" Style="{StaticResource PageTitle}" VerticalAlignment="Center"/>
+            <Button Content="Назад" Style="{StaticResource SecondaryButton}" Click="BackButton_Click" Margin="20,0,0,0" VerticalAlignment="Center"/>
+            <Button x:Name="AddProductButton" Content="Добавить товар" Style="{StaticResource AccentButton}" Click="AddProductButton_Click" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            <Button x:Name="OrdersButton" Content="Заказы" Style="{StaticResource AccentButton}" Click="OrdersButton_Click" Margin="10,0,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Панель поиска/сортировки/фильтра: только менеджер и администратор -->
+        <StackPanel x:Name="ToolsPanel" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Поиск:" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="SearchBox" Style="{StaticResource InputField}" Width="220" TextChanged="SearchBox_TextChanged" ToolTip="Поиск по всем текстовым полям"/>
+            <TextBlock Text="Сортировка:" Style="{StaticResource FieldLabel}" Margin="16,0,0,0"/>
+            <ComboBox x:Name="SortCombo" Style="{StaticResource InputCombo}" Width="130" SelectionChanged="SortCombo_SelectionChanged">
+                <ComboBoxItem Content="Без сортировки" IsSelected="True"/>
+                <ComboBoxItem Content="Количество"/>
+                <ComboBoxItem Content="Цена"/>
+            </ComboBox>
+            <Button x:Name="DirectionButton" Content="По возрастанию" Style="{StaticResource SecondaryButton}" Width="60" Margin="6,0,0,0" Click="DirectionButton_Click" ToolTip="Направление сортировки"/>
+        </StackPanel>
+
+        <!-- Список из БД, подсветка строк задана стилями -->
+        <ListBox x:Name="ProductsList" ItemTemplate="{StaticResource ProductItemTemplate}"
+                 ItemContainerStyle="{StaticResource ProductItemStyle}"
+                 HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 MouseLeftButtonUp="ProductsList_MouseLeftButtonUp"/>
+    </DockPanel>
 </Page>
