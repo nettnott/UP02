@@ -2,13 +2,13 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:c="clr-namespace:UP02.converters">
 
-    <!-- Цвета из руководства по стилю (Прил. 3) и ТЗ -->
+    <!-- Цвета из руководства по стилю -->
     <SolidColorBrush x:Key="MainBackgroundBrush" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="SecondaryBrush" Color="#F5DEB3"/>
-    <SolidColorBrush x:Key="AccentBrush" Color="#DEB887"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="#DAA520"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#B8860B"/>
 
-    <!-- Подсветка строки: скидка > 17% (Прил. 3) -->
-    <SolidColorBrush x:Key="DiscountBrush" Color="#FFDEAD"/>
+    <!-- Подсветка строки: скидка > 17% -->
+    <SolidColorBrush x:Key="DiscountBrush" Color="#F4A460"/>
 
     <!-- Подсветка строки: нет на складе — голубой цвет (Модуль 2 ТЗ) -->
     <SolidColorBrush x:Key="OutOfStockBrush" Color="#ADD8E6"/>
@@ -19,24 +19,24 @@
     <c:ImageOrPlaceholderConverter x:Key="ImageOrPlaceholder"/>
     <c:OrderArticlesConverter x:Key="OrderArticles"/>
 
-    <!-- Шрифт Arial везде (п.2.3) -->
+    <!-- Шрифт Arial везде -->
     <Style TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Arial"/>
+        <Setter Property="FontFamily" Value="Calibri"/>
         <Setter Property="FontSize" Value="14"/>
     </Style>
     <Style TargetType="TextBox" x:Key="InputField">
-        <Setter Property="FontFamily" Value="Arial"/>
+        <Setter Property="FontFamily" Value="Calibri"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Padding" Value="4,3"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
     </Style>
     <Style TargetType="ComboBox" x:Key="InputCombo">
-        <Setter Property="FontFamily" Value="Arial"/>
+        <Setter Property="FontFamily" Value="Calibri"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Padding" Value="4,3"/>
     </Style>
     <Style TargetType="Button" x:Key="AccentButton">
-        <Setter Property="FontFamily" Value="Arial"/>
+        <Setter Property="FontFamily" Value="Calibri"/>
         <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
         <Setter Property="Foreground" Value="White"/>
         <Setter Property="Padding" Value="14,7"/>
@@ -47,13 +47,13 @@
         <Setter Property="Background" Value="{StaticResource SecondaryBrush}"/>
     </Style>
     <Style TargetType="TextBlock" x:Key="PageTitle">
-        <Setter Property="FontFamily" Value="Arial"/>
+        <Setter Property="FontFamily" Value="Calibri"/>
         <Setter Property="FontSize" Value="22"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
     </Style>
     <Style TargetType="TextBlock" x:Key="FieldLabel">
-        <Setter Property="FontFamily" Value="Arial"/>
+        <Setter Property="FontFamily" Value="Calibri"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Margin" Value="0,0,8,0"/>
@@ -128,12 +128,12 @@
         </DataTemplate.Triggers>
     </DataTemplate>
 
-    <!-- Подсветка строк (п.2.8): серый = нет на складе, #483D8B = скидка > 15% -->
+    <!-- Подсветка строк (п.2.8)-->
     <Style TargetType="ListBoxItem" x:Key="ProductItemStyle">
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="FontFamily" Value="Arial"/>
         <Style.Triggers>
-            <DataTrigger Binding="{Binding Discount, Converter={StaticResource GreaterThan}, ConverterParameter=15}" Value="True">
+            <DataTrigger Binding="{Binding Discount, Converter={StaticResource GreaterThan}, ConverterParameter=12}" Value="True">
                 <Setter Property="Background" Value="{StaticResource DiscountBrush}"/>
                 <Setter Property="Foreground" Value="White"/>
             </DataTrigger>
