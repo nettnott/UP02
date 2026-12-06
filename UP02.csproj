@@ -206,18 +206,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="ToysShopDBModel.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>ToysShopDBModel.Context.cs</LastGenOutput>
-      <DependentUpon>ToysShopDBModel.edmx</DependentUpon>
-    </Content>
-    <Content Include="ToysShopDBModel.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>ToysShopDBModel.edmx</DependentUpon>
-      <LastGenOutput>ToysShopDBModel.cs</LastGenOutput>
-    </Content>
-  </ItemGroup>
-  <ItemGroup>
     <Resource Include="images\1.JPG" />
     <Resource Include="images\10.JPG" />
     <Resource Include="images\2.JPG" />
@@ -235,6 +223,18 @@
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ToysShopDBModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ToysShopDBModel.edmx</DependentUpon>
+      <LastGenOutput>ToysShopDBModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="ToysShopDBModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ToysShopDBModel.edmx</DependentUpon>
+      <LastGenOutput>ToysShopDBModel.cs</LastGenOutput>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

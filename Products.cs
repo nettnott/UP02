@@ -28,7 +28,7 @@ namespace UP02
         public int ProviderID { get; set; }
         public int ManufacturerID { get; set; }
         public int CategoryID { get; set; }
-        public int Discount { get; set; }
+        public decimal Discount { get; set; }
         public int QuantityInStock { get; set; }
         public string Description { get; set; }
         public string Image { get; set; }
