@@ -26,6 +26,7 @@
                 <ComboBoxItem Content="Без сортировки" IsSelected="True"/>
                 <ComboBoxItem Content="Количество"/>
                 <ComboBoxItem Content="Цена"/>
+                <ComboBoxItem Content="Скидка"/>
             </ComboBox>
             <Button x:Name="DirectionButton" Content="По возрастанию" Style="{StaticResource SecondaryButton}" Width="60" Margin="6,0,0,0" Click="DirectionButton_Click" ToolTip="Направление сортировки"/>
         </StackPanel>
