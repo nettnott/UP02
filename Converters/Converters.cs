@@ -40,9 +40,12 @@ namespace UP02.Converters
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             string path = value as string;
+            System.Diagnostics.Debug.WriteLine($"[ImageConverter] path='{path}'");
+
             if (!string.IsNullOrEmpty(path))
             {
                 string full = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
+                System.Diagnostics.Debug.WriteLine($"[ImageConverter] full='{full}', exists={File.Exists(full)}");
                 if (File.Exists(full)) return LoadBitmap(full);
             }
             return LoadBitmap("pack://application:,,,/Resources/picture.png");
@@ -52,11 +55,28 @@ namespace UP02.Converters
         private static BitmapImage LoadBitmap(string path)
         {
             var bmp = new BitmapImage();
-            bmp.BeginInit();
-            bmp.CacheOption = BitmapCacheOption.OnLoad; // читаем в память — файл свободен
-            bmp.UriSource = new Uri(path, UriKind.RelativeOrAbsolute);
-            bmp.EndInit();
-            bmp.Freeze(); // замораживаем — больше никаких блокировок
+
+            // Для pack:// URI (ресурсы проекта)
+            if (path.StartsWith("pack://"))
+            {
+                bmp.BeginInit();
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
+                bmp.UriSource = new Uri(path);
+                bmp.EndInit();
+            }
+            // Для обычных файлов — через StreamSource, чтобы гарантированно прочитать в память
+            else
+            {
+                using (var stream = File.OpenRead(path))
+                {
+                    bmp.BeginInit();
+                    bmp.CacheOption = BitmapCacheOption.OnLoad;
+                    bmp.StreamSource = stream;
+                    bmp.EndInit();
+                }
+            }
+
+            bmp.Freeze();
             return bmp;
         }
 
