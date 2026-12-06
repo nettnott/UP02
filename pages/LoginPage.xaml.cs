@@ -16,13 +16,55 @@ using System.Windows.Shapes;
 namespace UP02.pages
 {
     /// <summary>
-    /// Логика взаимодействия для LoginPage.xaml
+    /// Окно входа: авторизация по БД или вход гостем.
     /// </summary>
     public partial class LoginPage : Page
     {
         public LoginPage()
         {
             InitializeComponent();
+        }
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            string login = LoginBox.Text.Trim();
+            string password = PasswordBox.Password;
+
+            // Проверка ввода: пустые поля не отправляем в БД
+            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show(
+                    "Заполните логин и пароль.",
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                    );
+                return;
+            }
+
+            var user = Core.Context.Users.FirstOrDefault(u => u.Login == login && u.Password == password);
+            if (user == null)
+            {
+                // Неверные данные — вход запрещён
+                MessageBox.Show(
+                    "Неверный логин или пароль. Проверьте данные и попробуйте снова.",
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                    );
+                return;
+            }
+
+            Core.CurrentUser = user;
+            ((MainWindow)Application.Current.MainWindow).ShowProducts();
+        }
+
+        /// <summary>
+        /// Гость: просмотр товаров без поиска, сортировки и фильтрации.
+        /// </summary>
+        private void GuestButton_Click(object sender, RoutedEventArgs e)
+        {
+            Core.CurrentUser = null;
+            ((MainWindow)Application.Current.MainWindow).ShowProducts();
         }
     }
 }
