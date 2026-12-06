@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="8491b2657c3944709f7a6d341243a2cf" Name="Diagram1">
+        <EntityTypeShape EntityType="HardwareShopModel.Categories" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HardwareShopModel.Manufacturers" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="HardwareShopModel.OrderProducts" Width="1.5" PointX="5.25" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="HardwareShopModel.Orders" Width="1.5" PointX="3" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="HardwareShopModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HardwareShopModel.PickUpPoints" Width="1.5" PointX="0.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HardwareShopModel.Products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="HardwareShopModel.Providers" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="HardwareShopModel.Roles" Width="1.5" PointX="1.5" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HardwareShopModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HardwareShopModel.UnitsOfMeasurement" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="HardwareShopModel.Users" Width="1.5" PointX="0.75" PointY="17.75" IsExpanded="true" />
+        <AssociationConnector Association="HardwareShopModel.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="HardwareShopModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="HardwareShopModel.FK_OrderProducts_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="HardwareShopModel.FK_OrderProducts_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="HardwareShopModel.FK_Orders_OrderStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="HardwareShopModel.FK_Orders_PickUpPoints" ManuallyRouted="false" />
+        <AssociationConnector Association="HardwareShopModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="HardwareShopModel.FK_Products_Providers" ManuallyRouted="false" />
+        <AssociationConnector Association="HardwareShopModel.FK_Products_UnitsOfMeasurement" ManuallyRouted="false" />
+        <AssociationConnector Association="HardwareShopModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
