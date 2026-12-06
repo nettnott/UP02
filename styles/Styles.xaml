@@ -4,11 +4,11 @@
 
     <!-- Цвета из руководства по стилю (Прил. 3) и ТЗ -->
     <SolidColorBrush x:Key="MainBackgroundBrush" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#F5DEB3"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="#F5DEB3"/>
     <SolidColorBrush x:Key="AccentBrush" Color="#DEB887"/>
 
     <!-- Подсветка строки: скидка > 17% (Прил. 3) -->
-    <SolidColorBrush x:Key="DiscountHighlightBrush" Color="#FFDEAD"/>
+    <SolidColorBrush x:Key="DiscountBrush" Color="#FFDEAD"/>
 
     <!-- Подсветка строки: нет на складе — голубой цвет (Модуль 2 ТЗ) -->
     <SolidColorBrush x:Key="OutOfStockBrush" Color="#ADD8E6"/>
