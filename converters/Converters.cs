@@ -9,7 +9,9 @@ using UP02;
 
 namespace UP02.converters
 {
-    /// <summary>true, если число больше параметра (нужно для подсветки скидок).</summary>
+    /// <summary>
+    /// true, если число больше параметра (нужно для подсветки скидок).
+    /// </summary>
     public class GreaterThanConverter : IValueConverter
     {
         public object Convert(object value, Type t, object parameter, CultureInfo c)
@@ -19,7 +21,9 @@ namespace UP02.converters
             => throw new NotImplementedException();
     }
 
-    /// <summary>Итоговая цена с учётом скидки: цена * (100 - скидка) / 100.</summary>
+    /// <summary>
+    /// Итоговая цена с учётом скидки: цена * (100 - скидка) / 100.
+    /// </summary>
     public class DiscountedPriceConverter : IValueConverter
     {
         public object Convert(object value, Type t, object parameter, CultureInfo c)
@@ -33,8 +37,10 @@ namespace UP02.converters
             => throw new NotImplementedException();
     }
 
-    /// <summary>Путь к фото из БД -> картинка; файла нет или путь пуст -> заглушка picture.png.
-    /// OnLoad нужен, чтобы файл не блокировался (иначе его нельзя удалить при замене).</summary>
+    /// <summary>
+    /// Путь к фото из БД -> картинка; файла нет или путь пуст -> заглушка picture.png.
+    /// OnLoad нужен, чтобы файл не блокировался (иначе его нельзя удалить при замене).
+    /// </summary>
     public class ImageOrPlaceholderConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -51,7 +57,9 @@ namespace UP02.converters
             return LoadBitmap("pack://application:,,,/Resources/picture.png");
         }
 
-        /// <summary>Загружает картинку целиком в память и освобождает файл.</summary>
+        /// <summary>
+        /// Загружает картинку целиком в память и освобождает файл.
+        /// </summary>
         private static BitmapImage LoadBitmap(string path)
         {
             var bmp = new BitmapImage();
@@ -84,7 +92,9 @@ namespace UP02.converters
             => throw new NotImplementedException();
     }
 
-    /// <summary>Собирает артикулы товаров заказа в одну строку (через ProductsOrders).</summary>
+    /// <summary>
+    /// Собирает артикулы товаров заказа в одну строку (через ProductsOrders).
+    /// </summary>
     public class OrderArticlesConverter : IValueConverter
     {
         public object Convert(object value, Type t, object parameter, CultureInfo c)
