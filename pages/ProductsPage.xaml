@@ -26,6 +26,8 @@
                 <ComboBoxItem Content="Количество"/>
                 <ComboBoxItem Content="Цена"/>
             </ComboBox>
+            <TextBlock Text="Поставщик:" Style="{StaticResource FieldLabel}" Margin="16,0,0,0"/>
+            <ComboBox x:Name="ProviderFilterCombo" Style="{StaticResource InputCombo}" Width="180" SelectionChanged="ProviderFilterCombo_SelectionChanged"/>
             <Button x:Name="DirectionButton" Content="По возрастанию" Style="{StaticResource SecondaryButton}" Width="150" Margin="6,0,0,0" Click="DirectionButton_Click" ToolTip="Направление сортировки"/>
         </StackPanel>
 
