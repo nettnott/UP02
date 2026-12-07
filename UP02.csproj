@@ -208,6 +208,7 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
+    <Content Include="db\schema.sql" />
     <Content Include="HardwareShopDBModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>HardwareShopDBModel.Context.cs</LastGenOutput>
