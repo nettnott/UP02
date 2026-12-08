@@ -28,7 +28,7 @@
                 <ComboBoxItem Content="Цена"/>
                 <ComboBoxItem Content="Скидка"/>
             </ComboBox>
-            <Button x:Name="DirectionButton" Content="↑" Style="{StaticResource SecondaryButton}" Width="36" Margin="6,0,0,0" Click="DirectionButton_Click" ToolTip="Направление сортировки"/>
+            <Button x:Name="DirectionButton" Content="По возрастанию" Style="{StaticResource SecondaryButton}" Width="150" Margin="6,0,0,0" Click="DirectionButton_Click" ToolTip="Направление сортировки"/>
             <TextBlock Text="Скидка:" Style="{StaticResource FieldLabel}" Margin="16,0,0,0"/>
             <ComboBox x:Name="FilterCombo" Style="{StaticResource InputCombo}" Width="150" SelectionChanged="FilterCombo_SelectionChanged">
                 <ComboBoxItem Content="Все диапазоны" IsSelected="True"/>

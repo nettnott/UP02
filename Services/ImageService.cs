@@ -5,7 +5,9 @@ using System.Windows.Media.Imaging;
 
 namespace UP02.Services
 {
-    /// <summary>Сохранение фото товара: ограничение 300x200, папка images рядом с приложением (п.3.2).</summary>
+    /// <summary>
+    /// Сохранение фото товара: ограничение 300x200, папка images рядом с приложением.
+    /// </summary>
     public static class ImageService
     {
         public static string SaveResizedImage(string sourcePath)
@@ -33,7 +35,9 @@ namespace UP02.Services
             return Path.Combine("images", fileName);
         }
 
-        /// <summary>Удаляет старое фото при замене (п.3.2).</summary>
+        /// <summary>
+        /// Удаляет старое фото при замене.
+        /// </summary>
         public static void DeleteImage(string relativePath)
         {
             if (string.IsNullOrEmpty(relativePath)) return;

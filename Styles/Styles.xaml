@@ -17,7 +17,7 @@
     <c:ImageOrPlaceholderConverter x:Key="ImageOrPlaceholder"/>
     <c:OrderArticlesConverter x:Key="OrderArticles"/>
 
-    <!-- Шрифт Arial везде (п.2.3) -->
+    <!-- Шрифт Arial везде -->
     <Style TargetType="TextBlock">
         <Setter Property="FontFamily" Value="Arial"/>
         <Setter Property="FontSize" Value="14"/>
@@ -69,7 +69,7 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Шаблон строки товара (п.2.7): по макету — фото | строки с подписями | скидка в рамке -->
+    <!-- Шаблон строки товара -->
     <DataTemplate x:Key="ProductItemTemplate">
         <Border BorderBrush="Black" BorderThickness="1" Padding="8" Margin="4">
             <Grid>
@@ -142,7 +142,7 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Шаблон строки заказа (п.4.3): по макету — инфо | дата доставки в рамке -->
+    <!-- Шаблон строки заказа -->
     <DataTemplate x:Key="OrderItemTemplate">
         <Border BorderBrush="Black" BorderThickness="1" Padding="8" Margin="4">
             <Grid>

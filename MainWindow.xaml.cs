@@ -4,7 +4,9 @@ using UP02.Pages;
 
 namespace UP02
 {
-    /// <summary>Главное окно: хедер с ФИО и навигация страниц через Frame.</summary>
+    /// <summary>
+    /// Главное окно: хедер с ФИО и навигация страниц через Frame.
+    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
@@ -13,7 +15,9 @@ namespace UP02
             ShowLogin();
         }
 
-        /// <summary>Окно входа — первое, что видит пользователь.</summary>
+        /// <summary>
+        /// Окно входа — первое, что видит пользователь.
+        /// </summary>
         public void ShowLogin()
         {
             Core.CurrentUser = null;
@@ -22,7 +26,9 @@ namespace UP02
             MainFrame.Navigate(new LoginPage());
         }
 
-        /// <summary>Список товаров.</summary>
+        /// <summary>
+        /// Список товаров.
+        /// </summary>
         public void ShowProducts()
         {
             UpdateHeader();
@@ -30,7 +36,9 @@ namespace UP02
             MainFrame.Navigate(new ProductsPage());
         }
 
-        /// <summary>Форма товара: null = добавление, иначе редактирование.</summary>
+        /// <summary>
+        /// Форма товара: null = добавление, иначе редактирование.
+        /// </summary>
         public void ShowProductEdit(int? id)
         {
             UpdateHeader();
@@ -38,7 +46,9 @@ namespace UP02
             MainFrame.Navigate(new ProductEditPage(id));
         }
 
-        /// <summary>Список заказов.</summary>
+        /// <summary>
+        /// Список заказов.
+        /// </summary>
         public void ShowOrders()
         {
             UpdateHeader();
@@ -46,7 +56,9 @@ namespace UP02
             MainFrame.Navigate(new OrdersPage());
         }
 
-        /// <summary>Форма заказа.</summary>
+        /// <summary>
+        /// Форма заказа.
+        /// </summary>
         public void ShowOrderEdit(int? id)
         {
             UpdateHeader();
@@ -54,14 +66,18 @@ namespace UP02
             MainFrame.Navigate(new OrderEditPage(id));
         }
 
-        /// <summary>ФИО и роль в правом верхнем углу.</summary>
+        /// <summary>
+        /// ФИО и роль в правом верхнем углу.
+        /// </summary>
         private void UpdateHeader()
         {
             HeaderPanel.Visibility = Visibility.Visible;
             UserFioText.Text = $"{Core.CurrentUser?.FIO} ({Core.RoleName})";
         }
 
-        /// <summary>Выход на главный экран — окно входа (п.2.5).</summary>
+        /// <summary>
+        /// Выход на главный экран — окно входа.
+        /// </summary>
         private void LogoutButton_Click(object sender, RoutedEventArgs e) => ShowLogin();
     }
 }

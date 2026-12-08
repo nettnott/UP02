@@ -75,7 +75,7 @@ namespace UP02.Pages
         private void DirectionButton_Click(object sender, RoutedEventArgs e)
         {
             _ascending = !_ascending;
-            DirectionButton.Content = _ascending ? "↑" : "↓";
+            DirectionButton.Content = _ascending ? "По возрастанию" : "По убыванию";
             ApplyView();
         }
 

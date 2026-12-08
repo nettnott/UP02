@@ -15,7 +15,7 @@ namespace UP02
         public static string RoleName => CurrentUser?.Roles?.Name ?? "Гость";
         public static bool IsAdmin => RoleName == "Администратор";
         public static bool IsManager => RoleName == "Менеджер";
-        // Поиск/сортировка/фильтр и заказы — менеджеру и админу (по ТЗ)
+        // Поиск/сортировка/фильтр и заказы — менеджеру и админу
         public static bool CanSearch => IsAdmin || IsManager;
         public static bool CanOrders => IsAdmin || IsManager;
     }
