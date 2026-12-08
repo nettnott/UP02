@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="E6nZpGViUhv2Y0HgYTpR">
+    <mxGraphModel dx="1776" dy="1010" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-18" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;" value="Проанализировать предметную область, определить основные требования к ИС" vertex="1">
+          <mxGeometry height="60" width="336" x="246" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-17" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-3" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-3" parent="1" style="shape=parallelogram;html=1;strokeWidth=2;perimeter=parallelogramPerimeter;whiteSpace=wrap;rounded=1;arcSize=12;size=0.23;" value="Требования к информационной системе,&lt;div&gt;&amp;nbsp;данные для импорта&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="356" x="236" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-16" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-4" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-4" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;" value="Начало" vertex="1">
+          <mxGeometry height="40" width="100" x="364" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-19" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-5" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;" value="Спроектировать базу данных согласно 3НФ. Создать базу данных и импортировать исходные данные" vertex="1">
+          <mxGeometry height="60" width="336" x="246" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-20" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-6" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;" value="Создать WPF-проект. Создать основную структуру проекта, подключить базу данных, загрузить ресурсы (заглушки изображений, логотип и т. п.)" vertex="1">
+          <mxGeometry height="60" width="336" x="246" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-21" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;" value="Создать конвертеры данных, словарь стилей, сервис для работы с изображениями." vertex="1">
+          <mxGeometry height="60" width="336" x="246" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-22" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-8" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;" value="Разработать MainWindow и реализовать вывод нужной страницы в MainFrame" vertex="1">
+          <mxGeometry height="60" width="336" x="246" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-23" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-9" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;" value="Реализовать вход в аккаунт, гостевой доступ, разграничение прав и уровня доступа пользователей" vertex="1">
+          <mxGeometry height="60" width="336" x="246" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-24" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-10" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;" value="Создать остальные страницы: каталог продуктов с поиском, фильтрацией и сортировкой, каталог заказов, страницы добавления продукта и заказа" vertex="1">
+          <mxGeometry height="60" width="336" x="246" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;" value="Собрать приложение, проверить его работоспособность. Выполнить тестовые сценарии для каждой роли" vertex="1">
+          <mxGeometry height="60" width="336" x="246" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-26" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-12" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-28" connectable="0" parent="5N1dt1i_Ta4k4Y6JFEmn-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;" value="Да" vertex="1">
+          <mxGeometry relative="1" x="-0.0368" y="3" as="geometry">
+            <mxPoint x="-3" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-29" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-12" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="5N1dt1i_Ta4k4Y6JFEmn-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-31" connectable="0" parent="5N1dt1i_Ta4k4Y6JFEmn-29" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;" value="Нет" vertex="1">
+          <mxGeometry relative="1" x="-0.1635" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-12" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Приложение работает корректно,&amp;nbsp;&lt;div&gt;без вылетов, соответствует требованиям и реализует поставленные задачи?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="356" x="236" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;" value="Созранить результаты тестирования, оформить документацию по проекту" vertex="1">
+          <mxGeometry height="60" width="336" x="246" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-30" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="5N1dt1i_Ta4k4Y6JFEmn-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;" value="Найти причины ошибок и исправить их" vertex="1">
+          <mxGeometry height="60" width="150" x="670" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-15" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;" value="Конец" vertex="1">
+          <mxGeometry height="40" width="100" x="364" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-25" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-11" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5N1dt1i_Ta4k4Y6JFEmn-27" edge="1" parent="1" source="5N1dt1i_Ta4k4Y6JFEmn-13" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="5N1dt1i_Ta4k4Y6JFEmn-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
