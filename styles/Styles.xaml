@@ -10,7 +10,7 @@
     <!-- Подсветка строки: скидка > 17% -->
     <SolidColorBrush x:Key="DiscountBrush" Color="#F4A460"/>
 
-    <!-- Подсветка строки: нет на складе — голубой цвет (Модуль 2 ТЗ) -->
+    <!-- Подсветка строки -->
     <SolidColorBrush x:Key="OutOfStockBrush" Color="#ADD8E6"/>
 
     <!-- Конвертеры -->
@@ -19,7 +19,7 @@
     <c:ImageOrPlaceholderConverter x:Key="ImageOrPlaceholder"/>
     <c:OrderArticlesConverter x:Key="OrderArticles"/>
 
-    <!-- Шрифт Arial везде -->
+    <!-- Шрифт Calibri везде -->
     <Style TargetType="TextBlock">
         <Setter Property="FontFamily" Value="Calibri"/>
         <Setter Property="FontSize" Value="14"/>
@@ -128,7 +128,7 @@
         </DataTemplate.Triggers>
     </DataTemplate>
 
-    <!-- Подсветка строк (п.2.8)-->
+    <!-- Подсветка строк -->
     <Style TargetType="ListBoxItem" x:Key="ProductItemStyle">
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="FontFamily" Value="Arial"/>

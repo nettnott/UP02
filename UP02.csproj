@@ -194,6 +194,7 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>HardwareShopDBModel.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="db\HardwareShop.bak" />
     <None Include="HardwareShopDBModel.edmx.diagram">
       <DependentUpon>HardwareShopDBModel.edmx</DependentUpon>
     </None>
